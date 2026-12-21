@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>超市商品目录</title>
+<style>
+:root{--ink:#12243c;--muted:#637184;--rule:#e6eaf0}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:var(--ink);font:15px/1.6 'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:56px 20px}
+h1{font-size:28px;margin:0 0 8px;letter-spacing:-.5px}
+.sub{color:var(--muted);margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+a.card{display:block;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:24px;text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
+a.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(16,24,40,.08)}
+.logo{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;margin-bottom:14px}
+.costco .logo{background:#0a2547}
+.aldi .logo{background:#124f98}
+h2{font-size:19px;margin:0 0 6px}
+p{margin:0;color:var(--muted);font-size:13px}
+.links{margin-top:14px;font-size:13px;color:#124f98}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>超市商品目录</h1>
+  <p class="sub">GitHub Pages 部署 · GitHub Actions 定时更新</p>
+  <div class="grid">
+    <a class="card costco" href="costco/">
+      <div class="logo">C</div>
+      <h2>开市客 · 全品录</h2>
+      <p>2,377 条商品与活动 · 7 家门店价格库存</p>
+      <div class="links">进入目录 →</div>
+    </a>
+    <a class="card aldi" href="aldi/">
+      <div class="logo">A</div>
+      <h2>奥乐齐 · 全品录</h2>
+      <p>2,177 个商品 · 11 城 146 家门店</p>
+      <div class="links">进入目录 →</div>
+    </a>
+  </div>
+</div>
+</body>
+</html>
