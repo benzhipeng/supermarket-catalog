@@ -2,6 +2,7 @@
 
 - 开市客：https://benzhipeng.github.io/supermarket-catalog/costco/
 - 奥乐齐：https://benzhipeng.github.io/supermarket-catalog/aldi/
+- 食品比价：https://benzhipeng.github.io/supermarket-catalog/compare/
 
 ## 定时更新（GitHub Actions）
 
