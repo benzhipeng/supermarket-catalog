@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>日常比价 · 南京菜篮子</title>
 <link rel="stylesheet" href="daily.css">
-<script defer src="daily.js"></script>
+<link rel="stylesheet" href="weekly.css">
+<script defer src="planner.js"></script>
+<script defer src="weekly.js"></script>
+<script defer src="daily.js?v=week1"></script>
 </head>
 <body>
 <header><nav><a href="../">← 超市目录</a><a href="all.html">更多品类比价 ↗</a></nav></header>
@@ -15,6 +18,24 @@
   <details id="notes"><summary id="dates">正在读取门店快照…</summary><div id="sources"></div>
     <p>只比较快照中有货且能识别规格的商品。1 斤按 500 克，约重按标注估算。不同品牌、等级、产地和配送时间会有差异。价格不含配送费、会员费和额外优惠，请以下单时为准。</p>
   </details>
+  <div id="modes"><button aria-pressed="true" id="single">单品比价</button><button aria-pressed="false" id="family">一周家庭菜篮子</button></div>
+  <div id="weekly" hidden>
+    <section>
+      <div class="row"><h2>几个人吃一周？</h2><button id="restore">恢复示例</button></div>
+      <div id="people"></div>
+      <p>人数按比例调整采购量。示例只含部分家常食材，可按在家做饭的次数和家里存货修改。</p>
+      <details id="editWeek"><summary id="needTitle"></summary><div id="needs"></div>
+        <select id="extra" aria-label="添加品类"></select>
+      </details>
+      <div id="markets"></div>
+      <label class="fee">多去一家店的额外开销 <span>¥ <input id="fee" type="number" min="0" max="999" step="0.01" value="0" inputmode="decimal"></span></label>
+      <p>可填车费、配送费等。默认 0 元，开市客需会员，永辉部分商品非当日达。</p>
+    </section>
+    <div id="plans" aria-live="polite"></div>
+    <div id="breakdown"></div>
+    <p>按快照报价和整包规格估算，允许同类混搭、重复购买，未核实剩余库存件数。缺报价不等于缺货，未买齐的方案不参与总价比较。</p>
+  </div>
+  <div id="singleView">
   <div class="tools">
     <input id="q" type="search" placeholder="搜大米、鸡蛋、西红柿、牛奶…" aria-label="搜索品类或商品">
     <select id="sort" aria-label="比价方式"><option value="unit">单价最低</option><option value="pack">整包最便宜</option></select>
@@ -23,6 +44,7 @@
   <div id="cats" role="group" aria-label="日常分类"></div>
   <div id="status" role="status"></div>
   <div id="list"></div>
+  </div>
 </main>
 <div class="dock" hidden aria-live="polite"><button id="basket" disabled><span>购物清单 <b id="count">0</b></span><span id="total">¥0.00</span></button></div>
 <dialog aria-labelledby="title"><div class="row"><h2 id="title">购物清单</h2><button id="close">关闭</button></div><p>按整包价格估算，不含配送费和会员费</p><div id="orders"></div><div class="row"><strong>合计</strong><strong id="sum"></strong></div></dialog>

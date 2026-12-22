@@ -90,5 +90,13 @@ async function init(){
   $('basket').onclick=()=>dialog.showModal();
   $('close').onclick=()=>dialog.close();
   updateCart();render();
+  initWeekly({groups,sources,esc,addToCart(lines){
+    for(const [item,n] of lines){
+      const id=key(item);
+      cart.set(id,(cart.get(id)||0)+n);
+    }
+    updateCart();
+    dialog.showModal();
+  }});
 }
 init().catch(error=>{console.error(error);$('dates').textContent='';$('status').innerHTML='暂时无法加载比价数据，<a href="./">重新加载</a>'});

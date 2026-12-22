@@ -1,0 +1,31 @@
+#modes,#people{display:flex;gap:4px;background:#e9eeeb;padding:4px;border-radius:11px}
+#modes{margin:18px 0 16px;width:fit-content}
+#modes button,#people button{padding:9px 18px;border-radius:8px;color:var(--muted);font-size:14px}
+#modes [aria-pressed=true],#people [aria-pressed=true]{color:var(--green);background:white;font-weight:650;box-shadow:0 1px 3px #17352b16}
+#weekly{max-width:740px;margin:auto}
+main:has(#weekly:not([hidden])){max-width:740px}
+#weekly p{margin:9px 0;line-height:1.7}
+#people{margin:14px 0 8px}
+#people button{flex:1;padding:9px 0}
+#restore,#needs button{font-size:13px}
+#editWeek{border-block:1px solid var(--line);padding:12px 0}
+#weekly summary{font-size:14px}
+#editWeek summary{padding:0;font-weight:600}
+#weekly input[type=number]{width:84px;font-size:16px;text-align:right;padding:0 6px;height:38px}
+#needs .row,.fee{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:10px 0}
+#needs button{margin-left:12px}
+#extra{width:100%}
+#markets{display:flex;flex-wrap:wrap;gap:10px 16px;margin:16px 0}
+#markets label{display:flex;align-items:center;gap:6px;font-size:14px}
+#markets input{accent-color:var(--green);width:17px;height:17px;margin:0}
+.plan{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;gap:8px;padding:13px 15px;margin-top:10px;border:1px solid var(--line);border-radius:10px;color:inherit}
+.plan[aria-pressed=true]{background:var(--light);color:var(--green);border-color:var(--green)}
+.plan strong{font-size:21px}
+#weekly small{display:block;margin-top:3px;font-size:12px}
+#weekly .surplus{background:#f7f5eb;padding:10px 12px;color:#695326;border-radius:8px}
+#addWeek{width:100%;padding:12px;background:var(--green);color:white;border-radius:9px;margin-top:6px}
+#addWeek:disabled{background:#54695e}
+#breakdown h3{padding-bottom:10px;border-bottom:1px solid var(--line)}
+#breakdown .line{color:var(--muted);font-size:13px}
+#breakdown .line .row{font-size:14px;margin-bottom:3px;color:var(--ink)}
+@media(max-width:560px){#modes{width:100%}#modes button{flex:1;padding:10px 0}.plan{font-size:14px;padding:12px 10px}.plan strong{font-size:18px}#markets{gap:12px}#markets label{font-size:13px}}
