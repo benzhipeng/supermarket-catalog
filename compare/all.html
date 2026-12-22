@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食品比价 · 相似食品</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#111827;--muted:#6b7280;--faint:#9ca3af;--rule:#e5e7eb;--hair:#f0f1f3;--bg:#fafafa;--green:#0a8f5b;--red:#b42318}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--muted);text-decoration:none}
+a:hover{color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--hair)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
+.title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:21px;margin:0;letter-spacing:-.3px;font-weight:700}
+.title-row span{font-size:12.5px;color:var(--faint)}
+.top a{font-size:12.5px;white-space:nowrap}
+main.wrap{padding-top:22px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:0 12px;height:40px}
+.search:focus-within{border-color:#c7cbd1;box-shadow:0 0 0 3px rgba(17,24,39,.04)}
+.search input{border:0;outline:0;width:100%;font-size:14px;background:transparent}
+.search input::placeholder{color:var(--faint)}
+select{height:40px;border:1px solid var(--rule);border-radius:8px;background:#fff;padding:0 10px;font-size:13px;color:#374151;cursor:pointer}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 14px}
+.chip{border:1px solid var(--rule);background:#fff;border-radius:99px;padding:5px 13px;font-size:12.5px;cursor:pointer;color:#4b5563}
+.chip:hover{border-color:#c7cbd1;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:500}
+.meta{font-size:12px;color:var(--faint);margin-bottom:16px}
+.groups{display:grid;gap:12px}
+.group{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.ghead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.ghead b{font-size:17px;letter-spacing:-.2px;font-weight:650}
+.ghead .unit{font-size:11.5px;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
+.ghead .spread{font-size:11.5px;font-weight:600;color:var(--red);background:#fef2f2;border-radius:4px;padding:2px 7px}
+.ghead .cnt{font-size:11.5px;color:var(--faint);margin-left:auto}
+.best{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.best-item{border:1px solid var(--hair);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0;position:relative;background:#fff}
+.best-item.cheapest{border-color:#a7d8bc;background:#f7fcf9}
+.src{font-size:11px;font-weight:600;letter-spacing:.01em;display:inline-flex;align-items:center;gap:5px;color:#4b5563}
+.src::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;opacity:.85}
+.src.costco{color:#0a2547}.src.aldi{color:#124f98}.src.xiaoxiang{color:#0a8f5b}.src.yonghui{color:#b42318}
+.best-item .name{font-size:13px;font-weight:550;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em;margin-top:2px}
+.best-item .price{font-size:17px;font-weight:700;color:var(--ink);line-height:1.3;letter-spacing:-.2px}
+.best-item .price small{font-size:11.5px;color:var(--faint);font-weight:400;margin-left:4px;letter-spacing:0}
+.best-item .unitp{font-size:12px;color:#374151;font-weight:600}
+.best-item.cheapest .unitp{color:#0a7a4d}
+.best-item .store{font-size:11px;color:var(--faint);line-height:1.5}
+.best-item .low{position:absolute;right:9px;top:9px;font-size:10px;font-weight:600;color:#0a7a4d;background:#eaf7f0;border-radius:4px;padding:1px 5px}
+.expand{margin-top:12px;font-size:12px;color:var(--muted);cursor:pointer;background:none;border:0;padding:0}
+.expand:hover{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{color:var(--faint);font-weight:500;font-size:11px}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;border-radius:4px;padding:1px 6px;line-height:1.6}
+.tag.costco{background:#eef2f8;color:#0a2547}.tag.aldi{background:#edf3fb;color:#124f98}.tag.xiaoxiang{background:#eaf7f1;color:#0a8f5b}.tag.yonghui{background:#fdf0ee;color:#b42318}
+.empty{padding:48px;text-align:center;color:var(--faint)}
+footer{font-size:11.5px;color:var(--faint);padding:24px 0 40px;line-height:1.8}
+@media(max-width:760px){
+  .wrap{padding:0 14px}
+  .top{padding:14px 0}
+  h1{font-size:19px}
+  .title-row span{font-size:12px}
+  .best{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .best-item{padding:10px;gap:3px}
+  .best-item .name{font-size:12.5px;min-height:2.8em}
+  .best-item .price{font-size:16px}
+  .best-item .price small{display:block;margin:1px 0 0}
+  .best-item .store{font-size:10.5px}
+  .low{right:7px;top:7px;font-size:9.5px;padding:1px 4px}
+  .group{padding:14px 14px;border-radius:10px}
+  .ghead b{font-size:16px}
+  .ghead .cnt{margin-left:0;width:100%}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap}
+  table{font-size:11.5px}
+  th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){display:none}
+  th,td{padding:6px 4px}
+  footer{padding:18px 0 32px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="title-row">
+      <h1>食品比价</h1>
+      <span>跨城市参考价 · 含不同门店报价</span>
+    </div>
+    <a href="./">← 日常比价</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tools">
+    <label class="search"><input id="q" type="search" placeholder="搜索食品，例如：牛奶、蓝莓、车厘子、鸡蛋、薯片、猫粮…" autocomplete="off"></label>
+    <select id="sort" aria-label="排序">
+      <option value="default">默认排序</option>
+      <option value="spread">价差最大</option>
+      <option value="count">相似商品最多</option>
+    </select>
+  </div>
+  <div class="chips" id="srcs">
+    <button class="chip" data-src="" aria-pressed="true">全部来源</button>
+    <button class="chip" data-src="costco" aria-pressed="false">含开市客</button>
+    <button class="chip" data-src="aldi" aria-pressed="false">含奥乐齐</button>
+    <button class="chip" data-src="xiaoxiang" aria-pressed="false">含小象超市</button>
+    <button class="chip" data-src="yonghui" aria-pressed="false">含永辉超市</button>
+  </div>
+  <div class="meta" id="meta"></div>
+  <div class="groups" id="groups"></div>
+  <div id="itemSearch"></div>
+  <div class="empty" id="empty" hidden>没有匹配的相似食品，换个关键词试试。</div>
+</main>
+<footer class="wrap">
+  <div id="foot"></div>
+</footer>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
