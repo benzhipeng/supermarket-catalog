@@ -18,16 +18,15 @@
     if(state.src) groups = groups.filter(g => g.best && g.best[state.src]);
     if(state.sort === 'spread') groups = groups.slice().sort((a,b)=>b.spread-a.spread);
     else if(state.sort === 'count') groups = groups.slice().sort((a,b)=>b.count-a.count);
-    $('meta').textContent = `共 ${D.meta.groups} 个相似食品组 · ${D.meta.totalItems.toLocaleString('en-US')} 个商品参与比价 · 更新于 ${D.meta.updated}`;
+    $('meta').textContent = `${D.meta.groups} 个相似食品组 · ${D.meta.totalItems.toLocaleString('en-US')} 个商品参与比价 · 更新于 ${D.meta.updated}`;
     if(!groups.length && !q){ $('groups').innerHTML=''; $('empty').hidden=false; $('itemSearch').innerHTML=''; return; }
     $('empty').hidden = groups.length > 0 || !!q;
     $('groups').innerHTML = groups.map(g => {
       const best = g.best || {};
       const ups = Object.values(best).map(b => b.unitPrice).filter(v => v != null);
       const minUp = ups.length ? Math.min(...ups) : null;
-      const cards = ['costco','aldi','xiaoxiang','yonghui'].map(s => {
+      const cards = ['costco','aldi','xiaoxiang','yonghui'].filter(s => best[s]).map(s => {
         const b = best[s];
-        if(!b) return `<div class="best-item" style="opacity:.55"><span class="src ${s}">${SRC[s]}</span><div class="name">暂无匹配商品</div></div>`;
         const isLow = b.unitPrice != null && b.unitPrice === minUp;
         return `<div class="best-item ${isLow?'cheapest':''}">
           ${isLow?'<span class="low">单位价最低</span>':''}
@@ -86,6 +85,6 @@
     [...$('srcs').querySelectorAll('[data-src]')].forEach(x => x.setAttribute('aria-pressed', x === b));
     render();
   });
-  $('foot').textContent = '单位价格按商品名称中的规格换算：重量商品统一为元/kg，饮品/液体统一为元/L，无重量规格的按元/件；开市客取 7 家门店最低价，奥乐齐取 146 家门店最低价，小象超市为南京鼓楼中山店价格（目前抓取到部分品类），永辉超市为永辉线上超市·云超商城（南京）价格（含 6 个食品大类）。规格和包装差异可能导致单位价格不完全可比，请结合商品名称与规格判断。';
+  $('foot').textContent = '单位价格按商品名称中的规格换算：重量商品统一为 元/kg，饮品/液体统一为 元/L，无重量规格的按 元/件。开市客取 7 家门店最低价，奥乐齐取 146 家门店最低价，小象超市为南京鼓楼中山店价格，永辉超市为永辉线上超市·云超商城（南京）价格（含 6 个食品大类）。规格和包装差异可能导致单位价格不完全可比，请结合商品名称与规格判断。';
   render();
 })();
