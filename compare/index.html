@@ -32,11 +32,11 @@ select{height:40px;border:1px solid var(--rule);border-radius:8px;background:#ff
 .ghead .unit{font-size:12px;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 6px}
 .ghead .spread{font-size:12px;font-weight:700;color:var(--red);background:#fff1ee;border-radius:4px;padding:2px 7px}
 .ghead .cnt{font-size:12px;color:var(--muted)}
-.best{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.best{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .best-item{border:1px solid var(--rule);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:5px;min-width:0;position:relative;background:#fcfdfe}
 .best-item.cheapest{border-color:#9bd5b7;background:#f4fbf7}
 .src{font-size:11px;font-weight:700;letter-spacing:.02em;display:inline-flex;align-items:center;gap:4px}
-.src.costco{color:#0a2547}.src.aldi{color:#124f98}.src.xiaoxiang{color:#0a8f5b}
+.src.costco{color:#0a2547}.src.aldi{color:#124f98}.src.xiaoxiang{color:#0a8f5b}.src.yonghui{color:#b42318}
 .best-item .name{font-size:13.5px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
 .best-item .price{font-size:18px;font-weight:700;color:var(--red);line-height:1.2}
 .best-item .price small{font-size:12px;color:var(--muted);font-weight:400;margin-left:4px}
@@ -49,9 +49,10 @@ th,td{text-align:left;padding:6px 5px;border-bottom:1px solid var(--rule);vertic
 th{color:var(--muted);font-weight:500;font-size:11.5px}
 td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:3px;padding:1px 5px;color:#fff}
-.tag.costco{background:#0a2547}.tag.aldi{background:#124f98}.tag.xiaoxiang{background:#0a8f5b}
+.tag.costco{background:#0a2547}.tag.aldi{background:#124f98}.tag.xiaoxiang{background:#0a8f5b}.tag.yonghui{background:#b42318}
 .empty{padding:48px;text-align:center;color:var(--muted)}
 footer{font-size:12px;color:var(--muted);padding:24px 0 40px;line-height:1.7}
+@media(max-width:1000px){.best{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
   .best{grid-template-columns:1fr}
   .best-item .name{min-height:0}
@@ -81,6 +82,7 @@ footer{font-size:12px;color:var(--muted);padding:24px 0 40px;line-height:1.7}
     <button class="chip" data-src="costco" aria-pressed="false">含开市客</button>
     <button class="chip" data-src="aldi" aria-pressed="false">含奥乐齐</button>
     <button class="chip" data-src="xiaoxiang" aria-pressed="false">含小象超市</button>
+    <button class="chip" data-src="yonghui" aria-pressed="false">含永辉超市</button>
   </div>
   <div class="meta" id="meta"></div>
   <div class="groups" id="groups"></div>
@@ -90,7 +92,7 @@ footer{font-size:12px;color:var(--muted);padding:24px 0 40px;line-height:1.7}
 <footer class="wrap">
   <div id="foot"></div>
 </footer>
-<script src="data.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

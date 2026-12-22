@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const money = n => '¥' + Number(n).toFixed(2);
-  const SRC = {costco:'开市客', aldi:'奥乐齐', xiaoxiang:'小象超市'};
+  const SRC = {costco:'开市客', aldi:'奥乐齐', xiaoxiang:'小象超市', yonghui:'永辉超市'};
   let state = {q:'', src:'', sort:'default'};
   const srcBadge = s => `<span class="tag ${s}">${SRC[s]}</span>`;
 
@@ -25,7 +25,7 @@
       const best = g.best || {};
       const ups = Object.values(best).map(b => b.unitPrice).filter(v => v != null);
       const minUp = ups.length ? Math.min(...ups) : null;
-      const cards = ['costco','aldi','xiaoxiang'].map(s => {
+      const cards = ['costco','aldi','xiaoxiang','yonghui'].map(s => {
         const b = best[s];
         if(!b) return `<div class="best-item" style="opacity:.55"><span class="src ${s}">${SRC[s]}</span><div class="name">暂无匹配商品</div></div>`;
         const isLow = b.unitPrice != null && b.unitPrice === minUp;
@@ -86,6 +86,6 @@
     [...$('srcs').querySelectorAll('[data-src]')].forEach(x => x.setAttribute('aria-pressed', x === b));
     render();
   });
-  $('foot').textContent = '单位价格按商品名称中的规格换算：重量商品统一为元/kg，饮品/液体统一为元/L，无重量规格的按元/件；开市客取 7 家门店最低价，奥乐齐取 146 家门店最低价，小象超市为南京鼓楼中山店价格（目前抓取到部分品类）。规格和包装差异可能导致单位价格不完全可比，请结合商品名称与规格判断。';
+  $('foot').textContent = '单位价格按商品名称中的规格换算：重量商品统一为元/kg，饮品/液体统一为元/L，无重量规格的按元/件；开市客取 7 家门店最低价，奥乐齐取 146 家门店最低价，小象超市为南京鼓楼中山店价格（目前抓取到部分品类），永辉超市为永辉线上超市·云超商城（南京）价格（含 6 个食品大类）。规格和包装差异可能导致单位价格不完全可比，请结合商品名称与规格判断。';
   render();
 })();

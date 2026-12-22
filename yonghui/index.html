@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>永辉线上超市 · 全品录</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <h1><span class="logo">永</span>永辉线上超市<span>全品录</span></h1>
+    <label class="search"><svg><use href="icons.svg#search"/></svg><input type="search" id="q" aria-label="搜索商品" placeholder="搜索商品、品牌或关键词" autocomplete="off"></label>
+    <div class="store-tag"><svg><use href="icons.svg#map-pin"/></svg>永辉线上超市 · 云超商城</div>
+    <button class="primary" data-mini><svg><use href="icons.svg#qr-code"/></svg>小程序购买</button>
+  </div>
+</header>
+<main class="wrap">
+  <aside><h2>商品分类</h2><nav id="depts" aria-label="商品分类"></nav></aside>
+  <section aria-label="商品目录">
+    <div class="tools">
+      <div id="tabs" role="group" aria-label="商品类型"></div>
+      <div class="options">
+        <label class="select mobile"><select id="category" aria-label="商品分类"></select><svg><use href="icons.svg#chevron-down"/></svg></label>
+        <label class="availability"><input type="checkbox" id="available">仅看有货</label>
+        <label class="select sort"><svg><use href="icons.svg#arrow-up-down"/></svg><select id="sort" aria-label="排序"><option value="default">默认排序</option><option value="save">优惠最大</option><option value="price-asc">价格升序</option><option value="price-desc">价格降序</option></select><svg><use href="icons.svg#chevron-down"/></svg></label>
+      </div>
+    </div>
+    <div class="result" hidden><span id="count" role="status"></span><button id="reset">清除筛选</button></div>
+    <div id="grid"></div>
+    <div id="empty" hidden>没有匹配的结果，请更换关键词或清除筛选。</div>
+    <button id="more" hidden>加载更多</button>
+  </section>
+</main>
+<footer id="meta"></footer>
+<dialog id="detail" aria-labelledby="name"><button class="close" aria-label="关闭"><svg><use href="icons.svg#x"/></svg></button><div id="detail-body"></div></dialog>
+<dialog id="mini" aria-labelledby="mini-title">
+  <button class="close" aria-label="关闭"><svg><use href="icons.svg#x"/></svg></button>
+  <h2 id="mini-title">永辉线上超市微信小程序</h2>
+  <p>在微信中搜索「永辉线上超市」小程序，进入后搜索商品名称即可购买。</p>
+  <strong id="target"></strong>
+</dialog>
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
